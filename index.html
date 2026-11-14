@@ -1,67 +1,311 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <title>H824612113.GitHub.io by h824612113</title>
-    <link rel="stylesheet" href="stylesheets/styles.css">
-    <link rel="stylesheet" href="stylesheets/github-dark.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-    <script src="javascripts/main.js"></script>
-    <!--[if lt IE 9]>
-      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirWave — Internet radio &amp; podcasts, without ads or tracking</title>
+<meta name="description" content="AirWave is an Android internet radio and podcast player. No ads, no account, no tracking. Official site and privacy policy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%232e3d96'/%3E%3Crect x='6' y='10.1' width='13.9' height='10.1' rx='2.2' fill='%23fff'/%3E%3Ccircle cx='10.8' cy='15.2' r='2.6' fill='%232e3d96'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1b2130;
+    --muted: #5b6478;
+    --line: #e3e7ef;
+    --accent: #2b3a8f;
+    --accent-soft: #eef1fb;
+    --panel: #f6f8fc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1120;
+      --fg: #e8ecf7;
+      --muted: #9aa4bd;
+      --line: #242a44;
+      --accent: #8ea2ff;
+      --accent-soft: #1a2040;
+      --panel: #151a30;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
 
-  </head>
-  <body>
+  /* ---------- header ---------- */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 9px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #2e3d96, #11173c);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand b { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+  .nav { display: flex; gap: 20px; font-size: 14px; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--accent); }
 
-      <header>
-        <h1>H824612113.GitHub.io</h1>
-        <p>myblog</p>
-      </header>
+  /* ---------- hero ---------- */
+  .hero { padding: 76px 0 60px; }
+  .eyebrow {
+    display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 5px 13px; margin-bottom: 22px;
+  }
+  h1 {
+    font-size: 46px; line-height: 1.14; letter-spacing: -.022em;
+    margin: 0 0 20px; font-weight: 750;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 18.5px; line-height: 1.62; color: var(--muted); margin: 0 0 32px; max-width: 62ch; }
+  .lede strong { color: var(--fg); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 22px; border-radius: 11px; text-decoration: none;
+    font-size: 15px; font-weight: 600; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn-primary { color: #0e1120; } }
+  .btn-primary:hover { opacity: .9; }
+  .btn-ghost { border-color: var(--line); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .soon { font-size: 13.5px; color: var(--muted); }
 
-      <div id="banner">
-        <span id="logo"></span>
+  /* ---------- pills row ---------- */
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .pills li {
+    font-size: 13.5px; color: var(--fg); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  }
+  .pills li::before { content: "✓"; color: #1a9e5c; font-weight: 700; margin-right: 7px; }
+  @media (prefers-color-scheme: dark) { .pills li::before { color: #58d68d; } }
 
-        <a href="https://github.com/h824612113" class="button fork"><strong>View On GitHub</strong></a>
-      </div><!-- end banner -->
+  /* ---------- sections ---------- */
+  section { padding: 54px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 26px; }
 
-    <div class="wrapper">
-      <nav>
-        <ul></ul>
-      </nav>
-      <section>
-        <h3>
-<a id="welcome-to-github-pages" class="anchor" href="#welcome-to-github-pages" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Welcome to GitHub Pages.</h3>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
+  }
+  .card h3 { font-size: 15.5px; margin: 0 0 7px; font-weight: 650; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--muted); }
 
-<p>This automatic page generator is the easiest way to create beautiful pages for all of your projects. Author your page content here <a href="https://guides.github.com/features/mastering-markdown/">using GitHub Flavored Markdown</a>, select a template crafted by a designer, and publish. After your page is generated, you can check out the new <code>gh-pages</code> branch locally. If you’re using GitHub Desktop, simply sync your repository and you’ll see the new branch.</p>
+  /* ---------- app card ---------- */
+  .app {
+    display: flex; gap: 20px; align-items: flex-start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+  }
+  .app-icon {
+    width: 62px; height: 62px; border-radius: 15px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #2e3d96, #11173c);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .app-name { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+  .app-sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .app-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+  .app-links a { color: var(--accent); text-decoration: none; }
+  .app-links a:hover { text-decoration: underline; }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 5px; padding: 2px 7px; margin-left: 8px; vertical-align: 2px;
+  }
 
-<h3>
-<a id="designer-templates" class="anchor" href="#designer-templates" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Designer Templates</h3>
+  /* ---------- table ---------- */
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 0; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+  tr:last-child td { border-bottom: 0; }
 
-<p>We’ve crafted some handsome templates for you to use. Go ahead and click 'Continue to layouts' to browse through them. You can easily go back to edit your page before publishing. After publishing your page, you can revisit the page generator and switch to another theme. Your Page content will be preserved.</p>
+  footer {
+    padding: 34px 0 64px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px;
+    display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
 
-<h3>
-<a id="creating-pages-manually" class="anchor" href="#creating-pages-manually" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Creating pages manually</h3>
+  .note {
+    font-size: 13.5px; color: var(--muted); border-left: 3px solid var(--line);
+    padding: 2px 0 2px 14px; margin: 22px 0 0;
+  }
 
-<p>If you prefer to not use the automatic generator, push a branch named <code>gh-pages</code> to your repository to create a page manually. In addition to supporting regular HTML content, GitHub Pages support Jekyll, a simple, blog aware static site generator. Jekyll makes it easy to create site-wide headers and footers without having to copy them across every page. It also offers intelligent blog support and other advanced templating features.</p>
+  @media (max-width: 560px) {
+    h1 { font-size: 33px; }
+    .lede { font-size: 16.5px; }
+    .hero { padding: 48px 0 40px; }
+    .app { flex-direction: column; gap: 16px; }
+    .nav { gap: 14px; font-size: 13px; }
+  }
 
-<h3>
-<a id="authors-and-contributors" class="anchor" href="#authors-and-contributors" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Authors and Contributors</h3>
+  /* 窄屏防溢出：数据表最小内容宽度会撑开页面，包一层可横向滚动容器 */
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 20px; }
+  .tw table { margin: 0; }
+  th, td { overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    th, td { padding: 9px 10px; font-size: 13.5px; }
+    .tw { margin: 4px 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
-<p>You can <a href="https://help.github.com/articles/basic-writing-and-formatting-syntax/#mentioning-users-and-teams" class="user-mention">@mention</a> a GitHub username to generate a link to their profile. The resulting <code>&lt;a&gt;</code> element will link to the contributor’s GitHub Profile. For example: In 2007, Chris Wanstrath (<a href="https://github.com/defunkt" class="user-mention">@defunkt</a>), PJ Hyett (<a href="https://github.com/pjhyett" class="user-mention">@pjhyett</a>), and Tom Preston-Werner (<a href="https://github.com/mojombo" class="user-mention">@mojombo</a>) founded GitHub.</p>
+  <div class="top">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 26 26">
+          <line x1="14.4" y1="10.6" x2="18.0" y2="6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          <rect x="6.0" y="10.1" width="13.9" height="10.1" rx="2.2" fill="#fff"/>
+          <circle cx="10.8" cy="15.2" r="2.6" fill="#2b3a8f"/>
+          <circle cx="16.6" cy="13.2" r="1.1" fill="#2b3a8f"/>
+          <circle cx="16.6" cy="17.1" r="1.1" fill="#2b3a8f"/>
+        </svg>
+      </span>
+      <b>AirWave</b>
+    </a>
+    <nav class="nav">
+      <a href="#apps">Apps</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="#support">Support</a>
+      <a href="zh.html">中文</a>
+    </nav>
+  </div>
 
-<h3>
-<a id="support-or-contact" class="anchor" href="#support-or-contact" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Support or Contact</h3>
-
-<p>Having trouble with Pages? Check out our <a href="https://help.github.com/pages">documentation</a> or <a href="https://github.com/contact">contact support</a> and we’ll help you sort it out.</p>
-      </section>
-      <footer>
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></small></p>
-      </footer>
+  <div class="hero">
+    <span class="eyebrow">Independent Android developer</span>
+    <h1>Radio that just plays.<br><em>Nothing else.</em></h1>
+    <p class="lede">
+      AirWave is an internet radio and podcast player for Android. It has
+      <strong>no ads, no account, and no analytics</strong>. Your stations, downloads and
+      recordings stay on your phone — because there is nowhere else for them to go.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#apps">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.7-1 1.2-.6l16 8.5c.5.3.5 1 0 1.3l-16 8.5c-.5.3-1.2 0-1.2-.7z"/></svg>
+        View the app
+      </a>
+      <a class="btn btn-ghost" href="privacy-policy.html">Privacy policy</a>
+      <span class="soon">Android · free</span>
     </div>
-    <!--[if !IE]><script>fixScale(document);</script><![endif]-->
-    
-  </body>
+  </div>
+
+  <section>
+    <ul class="pills">
+      <li>No ads</li>
+      <li>No account</li>
+      <li>No tracking SDKs</li>
+      <li>No location history</li>
+      <li>Works offline</li>
+    </ul>
+    <p class="note">
+      "No tracking" is not a slogan here — it is measurable. The released build declares no
+      advertising identifier permission, contains no analytics library, and sends no usage data
+      anywhere. See the <a href="privacy-policy.html">privacy policy</a> for the full list of
+      what leaves your device (it is a short list).
+    </p>
+  </section>
+
+  <section id="apps">
+    <h2>Apps</h2>
+    <div class="app">
+      <span class="app-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 26 26">
+          <line x1="14.4" y1="10.6" x2="18.0" y2="6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          <rect x="6.0" y="10.1" width="13.9" height="10.1" rx="2.2" fill="#fff"/>
+          <circle cx="10.8" cy="15.2" r="2.6" fill="#2b3a8f"/>
+          <circle cx="16.6" cy="13.2" r="1.1" fill="#2b3a8f"/>
+          <circle cx="16.6" cy="17.1" r="1.1" fill="#2b3a8f"/>
+        </svg>
+      </span>
+      <div>
+        <p class="app-name">AirWave <span class="tag">Coming soon</span></p>
+        <p class="app-sub">Internet radio &amp; podcasts · Android 7.0+ · free</p>
+        <p class="app-sub" style="margin-bottom:14px">
+          Browse 50,000+ stations from the community radio-browser directory, follow podcasts,
+          download episodes for offline listening, and record a live broadcast you would otherwise miss.
+        </p>
+        <div class="app-links">
+          <a href="privacy-policy.html">Privacy policy</a>
+          <a href="#support">Support</a>
+        </div>
+      </div>
+    </div>
+    <p class="note">More apps will be listed here as they are released.</p>
+  </section>
+
+  <section>
+    <h2>What leaves your device</h2>
+    <div class="tw"><table>
+      <thead>
+        <tr><th>When</th><th>What is sent</th><th>To whom</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Browse or search stations</td>
+          <td>Your search terms and IP address</td>
+          <td>radio-browser.info (public station directory)</td>
+        </tr>
+        <tr>
+          <td>Nearby stations — only if you allow location</td>
+          <td>Coordinates, once per query</td>
+          <td>radio-browser.info</td>
+        </tr>
+        <tr>
+          <td>Play a station</td>
+          <td>Your IP address, as any web request would</td>
+          <td>The station's own streaming server</td>
+        </tr>
+        <tr>
+          <td>Everything else</td>
+          <td>Nothing</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Report a bug</h3>
+        <p>Email with your Android version, phone model, and what you were doing. Screenshots help.</p>
+      </div>
+      <div class="card">
+        <h3>A station won't play</h3>
+        <p>Most stations are run by volunteers on small servers. Send the station name and I'll check or remove it.</p>
+      </div>
+      <div class="card">
+        <h3>Request a feature</h3>
+        <p>Tell me what you are trying to do. Small, focused requests are the ones that get built.</p>
+      </div>
+    </div>
+    <p style="margin-top:24px">
+      <strong><a href="mailto:hh824612113@gmail.com">hh824612113@gmail.com</a></strong>
+    </p>
+  </section>
+
+  <footer>
+    <span>© 2026 AirWave</span>
+    <span>
+      <a href="privacy-policy.html">Privacy</a> ·
+      <a href="#support">Support</a> ·
+      <a href="zh.html">中文</a>
+    </span>
+  </footer>
+
+</div>
+</body>
 </html>

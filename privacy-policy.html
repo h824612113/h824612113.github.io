@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirWave — Privacy Policy</title>
+<meta name="description" content="AirWave privacy policy: no ads, no account, no analytics. What stays on your device, and the short list of what does not.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%232e3d96'/%3E%3Crect x='6' y='10.1' width='13.9' height='10.1' rx='2.2' fill='%23fff'/%3E%3Ccircle cx='10.8' cy='15.2' r='2.6' fill='%232e3d96'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1b2130;
+    --muted: #5b6478;
+    --line: #e3e7ef;
+    --accent: #2b3a8f;
+    --panel: #f6f8fc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12162a;
+      --fg: #e8ecf7;
+      --muted: #9aa4bd;
+      --line: #2a3150;
+      --accent: #8ea2ff;
+      --panel: #1a1f38;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 96px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 34px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .brand a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .mark {
+    width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #2e3d96, #11173c);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mark svg { display: block; }
+  .brand span { font-weight: 700; font-size: 19px; letter-spacing: .01em; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  h2 {
+    font-size: 19px; margin: 42px 0 12px; letter-spacing: -.005em;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 34px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  code {
+    background: var(--panel); padding: 1px 6px; border-radius: 5px;
+    font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 20px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .callout {
+    background: var(--panel); border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 0 0 20px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .langs { display: flex; gap: 8px; margin-top: 18px; }
+  .langs a {
+    font-size: 13px; text-decoration: none; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .langs a:hover { border-color: var(--accent); color: var(--accent); }
+  footer {
+    margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px;
+  }
+  .zh h1, .zh h2, .zh h3 { letter-spacing: 0; }
+
+  /* 窄屏防溢出：数据表最小内容宽度会撑开页面，包一层可横向滚动容器 */
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 20px; }
+  .tw table { margin: 0; }
+  th, td { overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    th, td { padding: 9px 10px; font-size: 13.5px; }
+    .tw { margin: 4px 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <a href="./">
+        <span class="mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26">
+            <line x1="14.4" y1="10.6" x2="18.0" y2="6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+            <rect x="6.0" y="10.1" width="13.9" height="10.1" rx="2.2" fill="#fff"/>
+            <circle cx="10.8" cy="15.2" r="2.6" fill="#2b3a8f"/>
+            <circle cx="16.6" cy="13.2" r="1.1" fill="#2b3a8f"/>
+            <circle cx="16.6" cy="17.1" r="1.1" fill="#2b3a8f"/>
+          </svg>
+        </span>
+        <span>AirWave</span>
+      </a>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: <strong>November 10, 2026</strong> &nbsp;·&nbsp; Applies to AirWave for Android, version 1.0.x</p>
+    <div class="langs">
+      <a href="#english">English</a>
+      <a href="#chinese">中文</a>
+    </div>
+  </header>
+
+  <section id="english">
+
+    <p>
+      This policy explains what the <strong>AirWave</strong> Android application ("the App",
+      "we", "us") does with information when you use it. AirWave is an internet radio and
+      podcast player. It has <strong>no user accounts</strong>, <strong>no advertising</strong>,
+      and <strong>no analytics</strong>, and it asks you for no personal details.
+    </p>
+
+    <div class="callout">
+      <p>
+        <strong>The short version:</strong> we don't collect your name, email or phone number, and
+        there are no accounts to create. There are no ads and no tracking SDKs, so no advertising
+        identifier is read and no usage data is reported anywhere. If you grant the optional
+        location permission, your coordinates are used once to look up nearby stations and are
+        never stored by us. Favourites, listening history, downloads and recordings stay in the
+        App's private storage on your phone.
+      </p>
+    </div>
+
+    <h2>1. Information we do not collect</h2>
+    <p>AirWave does not ask for, and does not collect:</p>
+    <ul>
+      <li>Your name, email address, phone number or postal address</li>
+      <li>Your contacts, calendar, photos, videos or files</li>
+      <li>A location history, or any coordinates stored beyond the single request described in section 3</li>
+      <li>Microphone audio — the App never records your voice and does not hold <code>RECORD_AUDIO</code></li>
+      <li>Your advertising identifier — the released build declares no <code>AD_ID</code> permission</li>
+      <li>Crash reports, usage statistics, screen views or feature events</li>
+      <li>Account credentials, because there are no accounts</li>
+    </ul>
+
+    <h2>2. Information stored on your device only</h2>
+    <p>
+      Your favourite stations, recently played list, followed podcasts, downloaded episodes,
+      recordings, listening statistics and app preferences are saved in the App's private
+      storage on your device.
+      This data is never transmitted to us or to anyone else. It is deleted when you clear the
+      App's data or uninstall the App.
+    </p>
+    <p>
+      <strong>Listening statistics</strong> (total time, time per day, most-played stations) are
+      computed and stored entirely on your device. There is no analytics SDK in the App and no
+      server receives these numbers. You can view them, export them, or erase them at any time
+      from Settings → Listening stats. Exporting is an explicit action you take: the App hands a
+      JSON summary to whichever app you pick, and nothing leaves your device otherwise.
+    </p>
+    <p>
+      The one exception is Cloud Sync, which is off by default: if you turn it on, the favourites
+      and preferences you choose to sync are written to the WebDAV server <em>you</em> configure.
+      That server belongs to you, not to us — see the Cloud sync paragraph in section 3.
+    </p>
+    <p>
+      If you have enabled Android's system backup feature, your device may include this data in
+      your own Google account backup. That backup is controlled by you and by Google, not by us.
+    </p>
+
+    <h2>3. Information processed when you use the App</h2>
+
+    <h3>Station search and browsing</h3>
+    <p>
+      Station data comes from <strong>radio-browser.info</strong>, a free community-run public
+      database. When you browse or search, your query and your device's IP address are sent to
+      that service so it can return results. This is a normal web request; we do not store the
+      results of these queries. See the radio-browser.info project site for its own practices.
+    </p>
+
+    <h3>Nearby stations (optional)</h3>
+    <p>
+      If you grant the location permission, the App reads the device's last known location and
+      sends its latitude and longitude as <code>geo_lat</code> / <code>geo_long</code> query
+      parameters, together with a search radius, to radio-browser.info. The coordinates are part
+      of that single web request: they are not stored by us, not linked to an account or
+      advertising identifier, and not used for ads, analytics or profiling. The value may be a
+      precise location when the device provides one. If you deny the permission, the App falls
+      back to a country or region derived from the device locale, and no coordinates are sent.
+      You can revoke the permission at any time in Android Settings.
+    </p>
+
+    <h3>Streaming</h3>
+    <p>
+      Audio streams are fetched directly from each station's own server. That server will see your
+      IP address, exactly as it would for any web request. We are not an intermediary and do not
+      proxy or log your listening.
+    </p>
+
+    <h3>Downloads and radio recordings</h3>
+    <p>
+      Podcast episodes you download and live streams you record are written to the App's private
+      storage on your device and are never uploaded. Recording captures the incoming network audio
+      stream, not your microphone. You can delete them at any time in the Offline tab.
+    </p>
+
+    <h3>Cloud sync (optional, off by default)</h3>
+    <p>
+      If you enable Cloud Sync, the App writes a single JSON file — your favourite stations,
+      custom stream URLs and appearance preferences — to the WebDAV server <strong>you</strong>
+      configure (for example Jianguoyun, Nextcloud or a NAS on your own network). That server is
+      chosen and controlled by you: the developer of AirWave has no access to it, never receives
+      a copy of this file, and cannot read your account there. The server address and account
+      name are stored on the device; the app password is encrypted with a non-exportable key held
+      in the Android Keystore. Turning Cloud Sync off or removing the account deletes both from
+      the device. The file on your WebDAV server stays until you delete it there.
+    </p>
+
+    <h3>Advertising</h3>
+    <p>
+      <strong>AirWave contains no advertising.</strong> No ad network is integrated into the App
+      and no advertising identifier is requested or read. The released build does not declare the
+      <code>com.google.android.gms.permission.AD_ID</code> permission or any
+      <code>ACCESS_ADSERVICES_*</code> permission.
+    </p>
+
+    <h3>Purchases</h3>
+    <p>
+      No purchases are offered in this version of the App. For transparency: the build includes
+      Google Play's billing library, because optional paid features are planned for a future
+      release. Until such features exist, the billing library is not used, no product is
+      displayed, and no payment information is requested or processed. If paid features are added
+      later, Google Play handles the entire transaction, and we would never see or store your card
+      number, billing address or any payment credential — we would receive only a confirmation
+      that a purchase is valid. This policy will be updated before any such feature ships.
+    </p>
+
+    <h2>4. Permissions the App requests, and why</h2>
+    <div class="tw"><table>
+      <thead>
+        <tr><th>Permission</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>INTERNET</code></td><td>To stream radio stations and load the station directory</td></tr>
+        <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>To detect when you are offline</td></tr>
+        <tr><td><code>ACCESS_COARSE_LOCATION</code><br><code>ACCESS_FINE_LOCATION</code></td><td>Optional: only for the nearby-station lookup in section 3, and only after you allow it</td></tr>
+        <tr><td><code>WAKE_LOCK</code></td><td>To keep audio playing with the screen off</td></tr>
+        <tr><td><code>FOREGROUND_SERVICE</code><br><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Background playback with a media notification</td></tr>
+        <tr><td><code>POST_NOTIFICATIONS</code></td><td>To show the playback controls on Android 13 and later</td></tr>
+        <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Optional: only so the wake-up alarm starts on time. You can revoke it in system settings; the App then falls back to an inexact alarm</td></tr>
+        <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>To re-arm your wake-up alarm after the device restarts</td></tr>
+        <tr><td><code>com.android.vending.BILLING</code></td><td>Contributed by the bundled Google Play billing library; unused in this version, see section 3</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      AirWave requests <strong>no</strong> camera, microphone, contacts, SMS or external-storage
+      permissions. Location is optional and used only for the nearby-stations feature. Downloads
+      and recordings use the App's private storage, which requires no permission.
+    </p>
+
+    <h2>5. Children's privacy</h2>
+    <p>
+      AirWave is not directed at children under 13. We do not knowingly collect personal
+      information from children. Because the App requires no registration and collects no personal
+      details, there is no personal profile for a child to create. Note that individual radio
+      stations are operated by third parties and we do not control what they broadcast.
+    </p>
+
+    <h2>6. Your rights (GDPR, CCPA and similar)</h2>
+    <p>
+      Because we hold no account and no personal profile for you, there is generally no personal
+      data for us to access, correct, export or delete. The favourites and history on your device
+      are removed by clearing the App's data or uninstalling the App, and the location permission
+      can be revoked in Android Settings.
+    </p>
+    <p>
+      We operate no server that receives your data, so there is no server-side dataset to request.
+      If you are in the EEA, UK, Switzerland or California and wish to make a request anyway,
+      contact us at the address in section 8 and we will respond within the period required by
+      applicable law.
+    </p>
+
+    <h2>7. Data retention and security</h2>
+    <p>
+      We retain nothing, because we receive nothing. All network traffic between the App and its
+      service providers uses HTTPS/TLS. On-device data lives in the App's private storage, which
+      other apps cannot read on a non-rooted device.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      Questions about this policy, or a data request:
+      <strong><a href="mailto:hh824612113@gmail.com">hh824612113@gmail.com</a></strong>
+    </p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>
+      If this policy changes materially — for example, if we add advertising or a new
+      third-party SDK — we will update this page and change the "Effective date" above before the
+      change takes effect. Continuing to use the App after an update means you accept the revised
+      policy.
+    </p>
+
+    <h2>10. Third-party services</h2>
+    <ul>
+      <li><strong>radio-browser.info</strong> — community station directory (search, browse, nearby lookup)</li>
+      <li><strong>Individual station servers</strong> — the audio stream itself</li>
+      <li><strong>Google Play</strong> — app distribution and updates</li>
+    </ul>
+    <p>
+      Individual radio stations are operated by third parties. We do not control their content or
+      their practices. Audio streams are fetched directly from the station's own server, which
+      will see your IP address as any web request would.
+    </p>
+
+  </section>
+
+  <section id="chinese" class="zh" lang="zh-CN">
+
+    <h2 style="margin-top:56px">隐私政策（中文）</h2>
+    <p class="meta">生效日期：2026 年 11 月 10 日　·　适用于 AirWave for Android 1.0.x</p>
+
+    <p>
+      本政策说明 <strong>AirWave</strong> 安卓应用（下称「本应用」）会如何处理你的信息。
+      AirWave 是一款网络电台与播客播放器，<strong>没有账号体系</strong>、<strong>没有广告</strong>、
+      <strong>没有统计分析</strong>，也不会向你索取任何个人资料。
+    </p>
+
+    <div class="callout">
+      <p>
+        <strong>一句话版本：</strong>我们不收集你的姓名、邮箱、手机号，也没有账号需要注册。
+        没有广告与追踪 SDK，因此不会读取广告标识符，也不会向任何地方上报使用数据。
+        在你主动授权定位后，坐标仅用于一次「附近电台」查询，我们不会保存。
+        收藏、收听记录、播客下载与电台录制文件都只保存在你手机上的应用私有目录里。
+      </p>
+    </div>
+
+    <h3>我们不收集什么</h3>
+    <p>
+      姓名、邮箱、电话、住址；通讯录、日历、照片、视频、文件；位置历史或任何被保存下来的坐标
+      （第 3 节所述的单次查询除外）；麦克风录音（本应用不录音，也未申请 <code>RECORD_AUDIO</code> 权限）；
+      广告标识符（正式包未声明 <code>AD_ID</code> 权限）；崩溃日志、使用统计、页面浏览与功能埋点；
+      账号凭据（因为没有账号）。
+    </p>
+
+    <h3>只存在你设备上的数据</h3>
+    <p>
+      收藏的电台、最近播放列表、订阅的播客、已下载单集、录制文件、收听统计和应用偏好设置，都保存在本应用的私有存储里，
+      不会上传给我们或任何第三方。清除应用数据或卸载应用即会删除。
+      如果你开启了安卓系统的备份功能，这些数据可能被包含在你自己的 Google 账号备份中 ——
+      该备份由你和 Google 控制，与我们无关。
+    </p>
+    <p>
+      <strong>收听统计</strong>（累计时长、按天时长、最常听的台）完全在你的手机本地计算与保存。
+      应用里没有接入任何分析 SDK，也没有服务器会收到这些数字。你随时可以在「设置 → 收听统计」里查看、
+      导出或清除它。导出是你主动发起的操作：应用把一段 JSON 交给你在系统面板里选中的那个 App，
+      除此之外不会有任何数据离开设备。
+    </p>
+    <p>
+      唯一的例外是「云同步」，它默认关闭：只有你自己打开它，收藏与外观偏好才会被写进
+      <em>你自己</em>配置的 WebDAV 服务器。那台服务器属于你，不属于我们 —— 详见下面的云同步说明。
+    </p>
+
+    <h3>云同步（可选，默认关闭）</h3>
+    <p>
+      开启云同步后，应用会把一个 JSON 文件 —— 内容是收藏的电台、自定义流地址与外观偏好 ——
+      写入<strong>你自己</strong>配置的 WebDAV 服务器（例如坚果云、Nextcloud，或家里的 NAS）。
+      这台服务器由你选择和控制：AirWave 的开发者没有它的访问权限，收不到该文件的任何副本，
+      也读不到你在上面存放的内容。你填写的服务器地址与账号只保存在本机，应用密码由 Android Keystore
+      中不可导出的密钥加密。关闭云同步或移除账号会从设备上删除这两项；而你服务器上的文件，
+      会一直保留到你自行删除。
+    </p>
+
+    <h3>使用过程中会处理的数据</h3>
+    <ul>
+      <li>
+        <strong>电台搜索与浏览</strong>：电台数据来自 <strong>radio-browser.info</strong>
+        这一免费的社区公开数据库。浏览或搜索时，你的查询词和 IP 地址会发送给该服务以返回结果。
+        这是普通的网络请求，我们不保存这些查询结果。
+      </li>
+      <li>
+        <strong>附近电台（可选）</strong>：仅在你授权定位后，把设备最后一次已知位置的纬度 / 经度
+        作为 <code>geo_lat</code> / <code>geo_long</code> 参数随一次查询发给 radio-browser.info，
+        用于按距离返回电台；设备提供精确位置时该值也可能是精确坐标。坐标不会被我们保存、
+        不与账号或广告标识符关联，也不用于广告、分析或画像。拒绝授权时改用设备区域 / 国家推荐，不发送坐标。
+        该权限可随时在「安卓设置 → 应用 → AirWave → 权限」中撤销。
+      </li>
+      <li>
+        <strong>流媒体播放</strong>：音频流直接从各电台自己的服务器获取，对方会像处理任何网络请求一样看到你的 IP 地址。
+        我们不是中转方，不代理、不记录你的收听。
+      </li>
+      <li>
+        <strong>下载与录制</strong>：播客单集下载、电台直播录制都写入本应用私有目录，从不上传；
+        录制的是网络音频流而非麦克风声音。可在「离线」页随时删除。
+      </li>
+      <li>
+        <strong>广告</strong>：<strong>本应用不含广告。</strong>未集成任何广告网络，不请求也不读取广告标识符；
+        正式包未声明 <code>AD_ID</code> 或任何 <code>ACCESS_ADSERVICES_*</code> 权限。
+      </li>
+      <li>
+        <strong>购买</strong>：当前版本不提供任何内购。为透明起见说明：构建中包含 Google Play 结算库，
+        因为计划在后续版本加入可选的付费功能。在付费功能上线之前，该库不被调用、不展示任何商品、不处理任何支付信息。
+        若将来加入付费功能，交易完全由 Google Play 处理，我们看不到也不会存储你的卡号、账单地址或任何支付凭据，
+        只会收到「购买有效」的确认；届时本政策会先行更新。
+      </li>
+    </ul>
+
+    <h3>申请了哪些权限，为什么</h3>
+    <ul>
+      <li><code>INTERNET</code> —— 播放电台流、加载电台目录</li>
+      <li><code>ACCESS_NETWORK_STATE</code> —— 判断是否断网</li>
+      <li><code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code> —— 可选，仅用于「附近电台」，需你主动授权</li>
+      <li><code>WAKE_LOCK</code> —— 息屏时保持播放</li>
+      <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> —— 后台播放与媒体通知</li>
+      <li><code>POST_NOTIFICATIONS</code> —— 在 Android 13 及以上显示播放控制通知</li>
+      <li><code>SCHEDULE_EXACT_ALARM</code> —— 可选，仅用于「定时开播」准时开始播放。你可以在系统设置里撤销，撤销后应用会退回不精确的闹钟</li>
+      <li><code>RECEIVE_BOOT_COMPLETED</code> —— 手机重启后重新挂上你的定时开播</li>
+      <li><code>com.android.vending.BILLING</code> —— 由 Google Play 结算库自动合并，当前版本未使用，见上</li>
+    </ul>
+    <p>
+      本应用未申请相机、麦克风、通讯录、短信或外部存储权限。
+    </p>
+
+    <h3>儿童隐私</h3>
+    <p>
+      本应用不面向 13 岁以下儿童，也不会在知情情况下收集儿童的个人信息。
+      由于本应用无需注册、不收集个人资料，儿童也无从建立任何个人档案。
+      需要说明的是：各个电台由第三方独立运营，我们无法控制其播出的内容。
+    </p>
+
+    <h3>你的权利</h3>
+    <p>
+      由于我们不持有你的账号或个人档案，通常没有可供查询、更正、导出或删除的个人数据。
+      设备上的收藏和记录，通过清除应用数据或卸载应用即可移除；定位授权可随时在系统设置中撤销。
+      我们不运营任何接收你数据的服务器，因此也不存在服务端数据集可供申请。
+    </p>
+
+    <h3>数据保留与安全</h3>
+    <p>
+      我们不保留任何数据，因为我们不接收任何数据。应用与服务商之间的网络传输均使用 HTTPS/TLS；
+      设备上的数据位于应用私有存储，在未 root 的设备上其他应用无法读取。
+    </p>
+
+    <h3>政策变更</h3>
+    <p>
+      若本政策发生实质变化 —— 例如加入广告或新的第三方 SDK —— 我们会在变更生效前更新本页面并修改上方的生效日期。
+    </p>
+
+    <h3>第三方服务</h3>
+    <ul>
+      <li><strong>radio-browser.info</strong> —— 社区电台目录（搜索、浏览、附近查询）</li>
+      <li><strong>各电台自有服务器</strong> —— 音频流本身</li>
+      <li><strong>Google Play</strong> —— 应用分发与更新</li>
+    </ul>
+
+    <h3>联系方式</h3>
+    <p>
+      关于本政策的任何问题，或数据相关请求，请联系：
+      <strong><a href="mailto:hh824612113@gmail.com">hh824612113@gmail.com</a></strong>
+    </p>
+
+  </section>
+
+  <footer>
+    AirWave — Privacy Policy · Effective November 10, 2026 · <a href="./">airwave home</a>
+  </footer>
+
+</div>
+</body>
+</html>
