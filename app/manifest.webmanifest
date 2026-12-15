@@ -1,0 +1,17 @@
+{
+  "name": "AirWave — 网络电台与播客",
+  "short_name": "AirWave",
+  "description": "全球网络电台，无广告、无账号、无追踪。打开浏览器就能听。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "categories": ["music", "news", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
