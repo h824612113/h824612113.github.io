@@ -118,6 +118,7 @@
       loading: true, loadingMore: false, error: '', exhausted: false, cursor: 0, seq: 0
     },
     meta: { tags: [], countries: [], loaded: false, loading: false },
+    nearby: { status: 'checking', items: [], label: '', seq: 0, inited: false },
     search: { q: '', results: [], loading: false, error: '', searched: false, loadingMore: false, exhausted: false, cursor: 0, mode: 'name', seq: 0 },
     pod: {
       presets: [], presetsLoaded: false, presetLoading: false, presetError: '',
@@ -195,7 +196,9 @@
       votes: Number(raw.votes) || 0,
       bitrate: Number(raw.bitrate) || 0,
       codec: String(raw.codec || '').trim(),
-      homepage: String(raw.homepage || '').trim()
+      homepage: String(raw.homepage || '').trim(),
+      lat: (raw.geo_lat === '' || raw.geo_lat == null) ? null : Number(raw.geo_lat),
+      lng: (raw.geo_long === '' || raw.geo_long == null) ? null : Number(raw.geo_long)
     };
   }
 
@@ -308,6 +311,203 @@
     b.exhausted = false;
     render();
     fetchBrowse(b.seq, 0, 0);
+  }
+
+  // ---------------------------------------------------------------- stations: nearby
+
+  // 和 Android 版同一套：半径 100km → 300km → 800km → 2000km 逐级放宽，够 30 个为止；
+  // 仍为空时退回按定位国家推荐，保证「附近电台」不整栏空白。
+  var NEAR_RADII = [100000, 300000, 800000, 2000000];
+  var NEAR_TARGET = 30;
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLon = (lon2 - lon1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+      + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * 6371 * Math.asin(Math.sqrt(a));
+  }
+
+  function nearDistText(km) {
+    if (km == null || !isFinite(km)) return '';
+    if (km < 1) return '距你不到 1 公里';
+    return '距你约 ' + Math.round(km) + ' 公里';
+  }
+
+  function dominantCountry(items) {
+    var counts = {}, best = '', top = 0;
+    items.forEach(function (s) {
+      var c = String(s.country || '').trim();
+      if (!c) return;
+      counts[c] = (counts[c] || 0) + 1;
+      if (counts[c] > top) { top = counts[c]; best = c; }
+    });
+    return best;
+  }
+
+  function reverseGeocode(lat, lon) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, 5000);
+    var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat)
+      + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=zh-Hans';
+    return fetch(url, { signal: ctrl.signal }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      return res.json();
+    }).then(function (d) {
+      if (!d) return { label: '', cc: '' };
+      var label = String(d.locality || '').trim() || String(d.city || '').trim()
+        || String(d.principalSubdivision || '').trim() || String(d.countryName || '').trim();
+      return { label: label, cc: String(d.countryCode || '').trim().toUpperCase() };
+    }).catch(function () {
+      clearTimeout(timer);
+      return { label: '', cc: '' };
+    });
+  }
+
+  function fetchNearRadius(lat, lon, radius) {
+    return api('/json/stations/search', {
+      geo_lat: lat, geo_long: lon, geo_distance: radius,
+      limit: 90, hidebroken: 'true', order: 'votes', reverse: 'true'
+    }, 300000);
+  }
+
+  function fetchNearby(seq, lat, lon) {
+    var n = state.nearby;
+    var collected = [];
+    var seen = new Set();
+    var idx = 0;
+    var geoP = reverseGeocode(lat, lon);
+
+    var finish = function () {
+      if (seq !== n.seq) return;
+      collected.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+      var items = collected.slice(0, NEAR_TARGET);
+      geoP.then(function (geo) {
+        if (seq !== n.seq) return;
+        if (items.length) {
+          n.items = items;
+          n.label = geo.label || dominantCountry(items) || '';
+          n.status = 'ready';
+          render();
+          return;
+        }
+        // 附近真的没有带坐标的台 → 按定位国家推荐（和 Android 版一致）
+        var cc = geo.cc;
+        if (!cc) {
+          var parts = String(navigator.language || '').split('-');
+          if (parts.length > 1 && parts[1].length === 2) cc = parts[1].toUpperCase();
+        }
+        if (!cc) {
+          n.items = [];
+          n.label = geo.label || '';
+          n.status = 'empty';
+          render();
+          return;
+        }
+        api('/json/stations/search', { countrycode: cc, limit: NEAR_TARGET, hidebroken: 'true', order: 'votes', reverse: 'true' }, 300000)
+          .then(function (raw) {
+            if (seq !== n.seq) return;
+            var fb = cleanStations(raw, NEAR_TARGET);
+            fb.forEach(function (s) { s.distanceKm = null; });
+            n.items = fb;
+            n.label = geo.label || dominantCountry(fb) || '';
+            n.status = fb.length ? 'ready' : 'empty';
+            render();
+          }, function () {
+            if (seq !== n.seq) return;
+            n.items = [];
+            n.status = 'failed';
+            render();
+          });
+      });
+    };
+
+    var step = function () {
+      if (seq !== n.seq) return;
+      if (idx >= NEAR_RADII.length) { finish(); return; }
+      var radius = NEAR_RADII[idx++];
+      fetchNearRadius(lat, lon, radius).then(function (raw) {
+        if (seq !== n.seq) return;
+        cleanStations(raw, 200).forEach(function (s) {
+          if (s.lat == null || s.lng == null || !isFinite(s.lat) || !isFinite(s.lng)) return;
+          if (seen.has(s.id)) return;
+          var d = haversineKm(lat, lon, s.lat, s.lng);
+          if (!isFinite(d)) return;
+          s.distanceKm = d;
+          seen.add(s.id);
+          collected.push(s);
+        });
+        if (collected.length >= NEAR_TARGET || idx >= NEAR_RADII.length) finish();
+        else step();
+      }, function () {
+        if (seq !== n.seq) return;
+        if (idx < NEAR_RADII.length) { step(); return; }
+        n.items = [];
+        n.label = '';
+        n.status = 'failed';
+        render();
+      });
+    };
+    step();
+  }
+
+  function loadNearby() {
+    var n = state.nearby;
+    if (!navigator.geolocation) {
+      n.status = 'unsupported';
+      render();
+      return;
+    }
+    var seq = ++n.seq;
+    n.status = 'loading';
+    n.items = [];
+    n.label = '';
+    render();
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (seq !== n.seq) return;
+      fetchNearby(seq, pos.coords.latitude, pos.coords.longitude);
+    }, function (err) {
+      if (seq !== n.seq) return;
+      n.status = (err && err.code === 1) ? 'denied' : 'failed';
+      n.items = [];
+      render();
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  }
+
+  function initNearby() {
+    var n = state.nearby;
+    if (n.inited) return;
+    n.inited = true;
+    if (!navigator.geolocation) { n.status = 'unsupported'; return; }
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+          if (p.state === 'granted') {
+            loadNearby();
+          } else {
+            n.status = p.state === 'denied' ? 'denied' : 'need';
+            render();
+          }
+          p.onchange = function () {
+            if (p.state === 'denied' && (n.status === 'need' || n.status === 'ready' || n.status === 'loading')) {
+              n.seq++;
+              n.status = 'denied';
+              n.items = [];
+              render();
+            } else if (p.state === 'granted' && n.status === 'need') {
+              loadNearby();
+            }
+          };
+        }, function () {
+          n.status = 'need';
+          render();
+        });
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    n.status = 'need';
   }
 
   // ---------------------------------------------------------------- stations: search
@@ -1161,6 +1361,59 @@
       + '</p></div></article>';
   }
 
+  function nearbyCardHtml(s) {
+    var cur = !!(state.current && state.current.id === s.id);
+    var fav = isFav(s.id);
+    var playing = cur && state.status === 'playing';
+    var tag = s.tags ? s.tags.split(',')[0].trim() : '';
+    var meta = [s.country, tag].filter(Boolean).join(' · ') || '网络电台';
+    var dist = nearDistText(s.distanceKm);
+    return '<article class="card near-card' + (cur ? ' is-current' : '') + '" data-station="' + esc(s.id) + '">'
+      + '<div class="card-art">' + artHtml(s, hueOf(s.name))
+      + '<span class="card-eq' + (playing ? ' is-on' : '') + '" aria-hidden="true"><i></i><i></i><i></i></span>'
+      + (dist ? '<span class="near-dist">' + esc(dist) + '</span>' : '')
+      + '<button class="icon-btn card-fav' + (fav ? ' is-on' : '') + '" type="button" data-fav="' + esc(s.id) + '" aria-label="' + (fav ? '取消收藏' : '收藏') + '" title="' + (fav ? '取消收藏' : '收藏') + '">' + (fav ? ICON.heartFill : ICON.heart) + '</button>'
+      + '<button class="card-play" type="button" data-play="' + esc(s.id) + '" aria-label="' + (playing ? '暂停' : '播放') + '">' + (playing ? ICON.pause : ICON.play) + '</button>'
+      + '</div>'
+      + '<div class="card-body">'
+      + '<h3 class="card-name" title="' + esc(s.name) + '">' + esc(s.name) + '</h3>'
+      + '<p class="card-meta">' + esc(meta) + '</p>'
+      + '</div></article>';
+  }
+
+  function renderNearbySection() {
+    var n = state.nearby;
+    var sub = n.label || '按你当前位置由近到远推荐';
+    var retry = (n.status === 'denied' || n.status === 'failed' || n.status === 'empty')
+      ? '<button class="nearby-retry" type="button" data-nearby="retry">重试</button>' : '';
+    var body = '';
+    if (n.status === 'checking') {
+      body = '<div class="nearby-box"><span class="nearby-spin" aria-hidden="true"></span><p>正在确认定位状态…</p></div>';
+    } else if (n.status === 'need') {
+      body = '<div class="nearby-box"><p>授权定位后即可看到你身边的电台</p>'
+        + '<button class="btn primary nearby-btn" type="button" data-nearby="enable">'
+        + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg>'
+        + '开启定位</button></div>';
+    } else if (n.status === 'loading') {
+      body = '<div class="nearby-box"><span class="nearby-spin" aria-hidden="true"></span><p>正在寻找附近的电台…</p></div>';
+    } else if (n.status === 'denied') {
+      body = '<div class="nearby-box"><p class="nearby-err">未获得定位权限，可在浏览器地址栏的站点设置里允许定位后再试</p></div>';
+    } else if (n.status === 'unsupported') {
+      body = '<div class="nearby-box"><p>这台浏览器不支持定位，先用下面的全部电台吧</p></div>';
+    } else if (n.status === 'failed') {
+      body = '<div class="nearby-box"><p class="nearby-err">暂时连不上电台目录，请检查网络后重试</p></div>';
+    } else if (n.status === 'empty') {
+      body = '<div class="nearby-box"><p>附近暂无带位置信息的电台</p></div>';
+    } else if (n.status === 'ready') {
+      registerAll(n.items);
+      body = '<div class="near-row">' + n.items.slice(0, 24).map(nearbyCardHtml).join('') + '</div>';
+    }
+    return '<section class="nearby" aria-label="附近电台">'
+      + '<div class="section-head nearby-head"><div class="nearby-title"><h2>附近电台</h2>'
+      + '<p class="nearby-sub">' + esc(sub) + '</p></div>' + retry + '</div>'
+      + body + '</section>';
+  }
+
   function rowHtml(s) {
     var cur = !!(state.current && state.current.id === s.id);
     var fav = isFav(s.id);
@@ -1526,6 +1779,7 @@
       '<section class="hero"><p class="eyebrow">GLOBAL RADIO · 无广告 · 无账号 · 无追踪</p>'
       + '<h1>世界正在直播。</h1>'
       + '<p class="lede">从社区目录 radio-browser 的 5 万多个电台里挑一个，点开就能听。收藏和最近收听只保存在这台设备的浏览器里。</p></section>'
+      + renderNearbySection()
       + '<section class="filters"><div class="chips" role="group" aria-label="按类别筛选">' + chips + '</div>'
       + '<div class="filter-selects"><label class="select"><span>国家</span><select id="countrySelect" aria-label="按国家筛选">' + opts + '</select></label>'
       + '<label class="select"><span>排序</span><select id="sortSelect" aria-label="排序方式">' + sortOpts + '</select></label></div></section>'
@@ -1939,6 +2193,8 @@
       onSearchInput(inp.value);
       return;
     }
+    var nearBtn = t.closest('[data-nearby]');
+    if (nearBtn) { loadNearby(); return; }
     var more = t.closest('[data-more]');
     if (more) {
       if (more.dataset.more === 'browse') loadBrowse(false);
@@ -2168,6 +2424,7 @@
     var h = String(location.hash || '').replace(/^#\/?/, '');
     state.view = VIEWS[h] ? h : 'discover';
     setupMediaSession();
+    initNearby();
     render();
     loadBrowse(true);
     loadMeta();

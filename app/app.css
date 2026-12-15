@@ -1197,3 +1197,67 @@ body.np-open { overflow: hidden; }
   .np-inner { padding-left: 14px; padding-right: 14px; }
   .sheet-card { padding: 18px 16px 22px; }
 }
+
+/* ---------- nearby stations (discover top) ---------- */
+
+.nearby { margin: 4px 0 6px; }
+.nearby .section-head { margin: 0 0 10px; align-items: center; }
+.nearby-title { min-width: 0; }
+.nearby-sub { margin: 3px 0 0; font-size: 12.3px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nearby-retry { flex: none; border: 0; background: none; color: var(--cyan); font-size: 13px; font-weight: 650; cursor: pointer; padding: 4px 2px; }
+.nearby-retry:hover { text-decoration: underline; }
+.nearby-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .02);
+  color: var(--muted);
+}
+.nearby-box p { margin: 0; font-size: 13px; line-height: 1.5; }
+.nearby-box .nearby-err { color: #ff9aa9; }
+.nearby-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; font-size: 13px; }
+.nearby-spin {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(39, 211, 238, .25);
+  border-top-color: var(--cyan);
+  animation: near-spin .8s linear infinite;
+}
+@keyframes near-spin { to { transform: rotate(360deg); } }
+.near-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.near-row::-webkit-scrollbar { display: none; }
+.near-row .near-card { flex: 0 0 162px; width: 162px; min-width: 0; scroll-snap-align: start; }
+.near-dist {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  color: #c2f4ff;
+  background: rgba(5, 9, 19, .72);
+  border: 1px solid rgba(39, 211, 238, .35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (max-width: 899px) {
+  .nearby { margin-top: 0; }
+  .near-row .near-card { flex-basis: 148px; width: 148px; }
+}
