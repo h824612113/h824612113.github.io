@@ -5,7 +5,7 @@
  * 为什么不用 cache-first：这个站的壳只有几 KB，网络优先才能让每次发布立刻生效，
  * 否则用户会一直拿到旧版 app.css，直到手动清站点数据。
  */
-var CACHE = 'airwave-web-v4';
+var CACHE = 'airwave-web-v5';
 var CORE = [
   './',
   './index.html',

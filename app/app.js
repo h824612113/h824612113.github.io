@@ -1003,13 +1003,46 @@
     podSearchTimer = setTimeout(function () { runPodcastSearch(q); }, 380);
   }
 
+  // ---------------------------------------------------------------- playback ownership (multi-tab)
+
+  // 同一个浏览器里如果开着两个 AirWave 页面（例如一个标签页 + 一个安装的 PWA 窗口），
+  // 两路不同电台同时播放会叠成完全糊掉的声音。这里用 BroadcastChannel 做互斥：
+  // 新开始播放的页面通知其他页面暂停，只留一路。
+  var tabId = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  var playBus = ('BroadcastChannel' in window) ? new BroadcastChannel('airwave-web-playback') : null;
+
+  function claimPlayback() {
+    if (!playBus) return;
+    try { playBus.postMessage({ type: 'play', tab: tabId }); } catch (e) { /* noop */ }
+  }
+
+  if (playBus) {
+    playBus.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type !== 'play' || d.tab === tabId) return;
+      if (!state.current) return;
+      if (state.status !== 'playing' && state.status !== 'buffering') return;
+      switching = false;
+      streamSeq++;
+      clearTimeout(bufferTimer);
+      try { audio.pause(); } catch (e) { /* noop */ }
+      state.status = 'paused';
+      render();
+      updateMediaPlaybackState();
+    };
+  }
+
   // ---------------------------------------------------------------- audio player
 
   var audio = $('#audio');
   audio.preload = 'none';
   audio.volume = state.volume;
+  audio.muted = state.volume === 0;
+  audio.defaultPlaybackRate = 1;
+  audio.playbackRate = 1;
 
   var switching = false;
+  var streamSeq = 0;
   var altTried = false;
   var bufferTimer = 0;
   var sleepTicker = 0;
@@ -1037,17 +1070,22 @@
     var url = rawUrl;
     // https 页面放 http 流会被浏览器按混合内容拦掉，先试同域 https 升级
     if (location.protocol === 'https:' && /^http:\/\//i.test(url)) url = 'https://' + url.slice(7);
+    var mySeq = ++streamSeq;
     switching = true;
     clearTimeout(bufferTimer);
     bufferTimer = setTimeout(function () {
-      if (state.status === 'buffering') handleStreamFailure();
+      if (mySeq === streamSeq && state.status === 'buffering') handleStreamFailure();
     }, 14000);
     try { audio.pause(); } catch (e) { /* noop */ }
+    // 有些浏览器扩展/旧会话会留下非 1 的播放速率，这里每次起新流都归位
+    audio.defaultPlaybackRate = 1;
+    audio.playbackRate = 1;
     audio.src = url;
     audio.load();
     var p = audio.play();
     if (p && typeof p.catch === 'function') {
       p.catch(function (err) {
+        if (mySeq !== streamSeq) return;
         if (!err || err.name === 'AbortError') return;
         // 不是流坏了，是浏览器拦了「非用户手势触发的播放」：退成已暂停，别报错吓人
         if (err.name === 'NotAllowedError') {
@@ -1086,6 +1124,7 @@
     reportClick(s.id);
     altTried = false;
     state.status = 'buffering';
+    claimPlayback();
     startStream(s.url);
     updateMediaSession(s);
     render();
@@ -1096,6 +1135,7 @@
     if (!s) return;
     if (state.status === 'playing' || state.status === 'buffering') {
       switching = false;
+      streamSeq++;
       clearTimeout(bufferTimer);
       audio.pause();
       state.status = 'paused';
@@ -1109,9 +1149,11 @@
     } else {
       switching = false;
       state.status = 'buffering';
+      claimPlayback();
       if (!audio.getAttribute('src')) {
         startStream(s.url);
       } else {
+        audio.playbackRate = 1;
         var p = audio.play();
         if (p && typeof p.catch === 'function') p.catch(function () { /* error event handles it */ });
       }
@@ -1121,6 +1163,7 @@
 
   function stopPlayback() {
     switching = true;
+    streamSeq++;
     clearTimeout(bufferTimer);
     try {
       audio.pause();
@@ -1626,6 +1669,8 @@
     state.npOpen = true;
     var pop = $('#sleepPop');
     if (pop) pop.classList.remove('is-open');
+    var inner = document.querySelector('.np-inner');
+    if (inner) inner.scrollTop = 0;
     render();
   }
 
@@ -1705,9 +1750,13 @@
     if (ob) ob.classList.add('is-active');
     if (np.dataset.scrolled !== state.skin) {
       np.dataset.scrolled = state.skin;
-      var activeThumb = document.querySelector('#np-skins .skin-btn.is-on');
-      if (activeThumb && activeThumb.scrollIntoView) {
-        try { activeThumb.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* older engines */ }
+      var strip = $('#np-skins');
+      var activeThumb = strip ? strip.querySelector('.skin-btn.is-on') : null;
+      if (strip && activeThumb) {
+        // 只横向滚动缩略图条；scrollIntoView 会把整个唱机面板竖向滚走
+        var sr = strip.getBoundingClientRect();
+        var ar = activeThumb.getBoundingClientRect();
+        strip.scrollLeft = Math.max(0, strip.scrollLeft + (ar.left - sr.left) - (strip.clientWidth - ar.width) / 2);
       }
     }
   }
